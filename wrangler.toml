@@ -16,7 +16,7 @@ SOURCES_PER_RUN = "10"
 binding = "DB"
 database_name = "river"
 # The id of the D1 database named "river" (create it in the Cloudflare dashboard, see README).
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "2403f5a0-6995-4713-a6c7-20bc29036103"
 migrations_dir = "migrations"
 
 [triggers]

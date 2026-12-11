@@ -100,7 +100,7 @@ Cloudflare builds and deploys the Worker itself on every push to `main` (Workers
 
 One-off setup in the Cloudflare dashboard:
 
-1. **Storage & Databases → D1 → Create database**, named `river`. Copy its database ID into `database_id` in `wrangler.toml` and merge that change.
+1. **Storage & Databases → D1 → Create database**, named `river`, and put its database ID in `database_id` in `wrangler.toml` (done).
 2. **Workers & Pages → Create → Import a repository**, pick `ethdevnews/ethdevnews-river` (install the Cloudflare GitHub app on the ethdevnews org if asked). Project name `ethdevnews-river`, production branch `main`, build command empty, deploy command `npm run deploy`.
 3. After the first deploy, in the Worker's **Settings → Variables and Secrets**, add a secret `ADMIN_TOKEN` (any long random string). Optionally add `GITHUB_TOKEN` (read-only) for EIP pull request titles.
 
