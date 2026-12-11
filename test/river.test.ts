@@ -180,7 +180,7 @@ describe('http', () => {
 
   it('renders the river, sections, feeds, sources and about pages', async () => {
     stubFetch({ 'https://github.com/ethereum/go-ethereum/releases.atom': fixture('releases.atom') });
-    await ingest(db, await fetchReleases(geth, makeContext(env, db, NOW)), { sourceId: geth.id, now: Math.floor(Date.now() / 1000) });
+    await ingest(db, await fetchReleases(geth, makeContext(env, db, NOW)), { sourceId: geth.id, now: NOW });
     const home = await call('/');
     expect(home.status).toBe(200);
     expect(await home.text()).toContain('Geth v1.17.2: Bubbletea');
