@@ -35,6 +35,8 @@ export async function fetchEipStatus(source: EipStatusSource, ctx: FetchContext)
       tag: source.tag,
       publishedAt: e.published,
       eip: p.n,
+      // Editors withdraw stale proposals in bulk. Group a day's withdrawals into one story.
+      batchKey: p.status === 'Withdrawn' ? `batch:${source.prefix.toLowerCase()}-withdrawn:${new Date((e.published ?? ctx.now) * 1000).toISOString().slice(0, 10)}` : null,
       forkcastUrl: forkcast?.url ?? null,
       extra: { status: p.status },
     });

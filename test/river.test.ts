@@ -128,6 +128,31 @@ describe('grouping', () => {
     expect(stories[0].items.map((i) => i.title).sort()).toEqual(['A new idea', 'EIP-9001: Thing']);
   });
 
+  it('groups a day of withdrawals into one story', async () => {
+    const w = (n: number) => ({ uid: `eipstatus:ERC:${n}:withdrawn`, url: `https://github.com/ethereum/ERCs/commit/${n}`, title: `Update ERC-${n}: Move to Withdrawn`, kind: 'status' as const, section: 'developers', tag: 'ERCs', eip: n, batchKey: 'batch:erc-withdrawn:2026-11-20' });
+    await ingest(db, [w(1001), w(1002), w(1003)], { sourceId: 'ercs-status', now: NOW });
+    const stories = await loadStories(db);
+    expect(stories).toHaveLength(1);
+    expect(stories[0].items).toHaveLength(3);
+  });
+
+  it('shows a decision label only when the text does not already say it', async () => {
+    const base = { section: 'acd', tag: 'Forkcast', url: 'https://forkcast.org/calls/acde/250/', callKey: 'call:acde:250', kind: 'decision' as const };
+    await ingest(
+      db,
+      [
+        { ...base, uid: 'c', kind: 'call', title: 'All Core Devs - Execution (ACDE) #250' },
+        { ...base, uid: 'a', title: 'PFI for Hegota: EIP-1', extra: { stageShort: 'PFI' } },
+        { ...base, uid: 'b', title: 'EIP-7805 declined', extra: { stageShort: 'DFI' } },
+      ],
+      { sourceId: 'forkcast-calls', now: NOW },
+    );
+    const { storyHtml } = await import('../src/render/pages');
+    const html = storyHtml((await loadStories(db))[0], NOW);
+    expect(html).not.toContain('>PFI</span>');
+    expect(html).toContain('>DFI</span> EIP-7805');
+  });
+
   it('expires held items after the hold window', async () => {
     await ingest(db, [{ url: 'https://ethresear.ch/t/x/1', title: 'X', kind: 'post', section: 'research', tag: 'ethresear.ch', hold: 'author' }], { sourceId: 'ethresearch', now: NOW });
     await maintenance(db, NOW + 73 * 3600);

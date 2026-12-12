@@ -35,6 +35,7 @@ export const TRUSTED_DOMAINS = [
   'collective.flashbots.net',
   'vitalik.eth.limo',
   'l2beat.com',
+  'optimism.io',
   'github.com/ethereum',
   'github.com/argotorg',
   // Regulators and governments (Regulation section)
@@ -127,6 +128,7 @@ export const STORY_WINDOW_DAYS: Record<string, number> = {
   release: 10,
   upgrade: 5,
   link: 7,
+  batch: 1,
 };
 
 /** Held items expire after this many hours unless corroborated. */

@@ -33,7 +33,7 @@ export function releaseTitle(name: string, tag: string, title: string): string {
     .replace(/\(\s*\)/g, '')
     .replace(/\s{2,}/g, ' ')
     .trim();
-  if (/^(release|version)$/i.test(rest)) rest = '';
+  if (/^(release|version|v)$/i.test(rest)) rest = '';
   return rest ? `${base}: ${rest}` : base;
 }
 
