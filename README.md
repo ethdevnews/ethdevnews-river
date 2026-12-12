@@ -104,6 +104,8 @@ One-off setup in the Cloudflare dashboard:
 2. **Workers & Pages → Create → Import a repository**, pick `ethdevnews/ethdevnews-river` (install the Cloudflare GitHub app on the ethdevnews org if asked). Project name `ethdevnews-river`, production branch `main`, build command empty, deploy command `npm run deploy`.
 3. After the first deploy, in the Worker's **Settings → Variables and Secrets**, add a secret `ADMIN_TOKEN` (any long random string). Optionally add `GITHUB_TOKEN` (read-only) for EIP pull request titles.
 
+If merges stop deploying, check **Settings → Build** on the Worker. A banner saying the project is disconnected from your Git account means the Cloudflare GitHub app has lost access to the repository: reconnect it there. GitHub shows a Cloudflare check on each commit to `main` when builds are running.
+
 `npm run deploy` applies any new D1 migrations and then deploys. `wrangler.toml` carries everything else: the cron, the D1 binding, and the `river.ethdevnews.com` custom domain, which Cloudflare attaches on deploy because `ethdevnews.com` is on the same account.
 
 To fill the river straight away instead of waiting for the cron:
