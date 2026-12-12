@@ -74,7 +74,10 @@ export function parseFeed(xml: string, baseUrl?: string): FeedEntry[] {
 
 function resolve(url: string, base?: string): string {
   try {
-    return new URL(url.trim(), base).toString();
+    const u = new URL(url.trim(), base);
+    // Some feeds emit links like https://site.org///blog/post. Collapse repeated slashes.
+    u.pathname = u.pathname.replace(/\/{2,}/g, '/');
+    return u.toString();
   } catch {
     return url.trim();
   }

@@ -18,7 +18,7 @@ export function canonicalUrl(input: string): string {
   for (const key of [...u.searchParams.keys()]) {
     if (TRACKING_PARAMS.test(key)) u.searchParams.delete(key);
   }
-  let path = u.pathname;
+  let path = u.pathname.replace(/\/{2,}/g, '/');
   // Discourse: /t/slug/123/4 -> /t/slug/123 (a reply number points into the same topic)
   const disc = path.match(/^(\/t\/[^/]+\/\d+)(\/\d+)?\/?$/);
   if (disc) path = disc[1];

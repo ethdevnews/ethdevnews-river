@@ -17,6 +17,10 @@ describe('canonicalUrl', () => {
   it('normalises hosts, tracking params and trailing slashes', () => {
     expect(canonicalUrl('http://www.Blog.ethereum.org/2026/11/20/post/?utm_source=x&a=1#top')).toBe('https://blog.ethereum.org/2026/11/20/post?a=1');
   });
+  it('collapses repeated slashes in the path', () => {
+    expect(canonicalUrl('https://soliditylang.org///blog/2026/12/01/post/')).toBe('https://soliditylang.org/blog/2026/12/01/post');
+    expect(parseFeed('<rss><channel><item><title>T</title><link>https://soliditylang.org///blog/x</link></item></channel></rss>')[0].url).toBe('https://soliditylang.org/blog/x');
+  });
   it('collapses Discourse reply links to the topic', () => {
     expect(canonicalUrl('https://ethresear.ch/t/some-post/22856/4')).toBe('https://ethresear.ch/t/some-post/22856');
   });
