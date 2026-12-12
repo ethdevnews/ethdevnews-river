@@ -29,6 +29,8 @@ export interface Candidate {
   version?: string | null;
   project?: string | null;
   callKey?: string | null;
+  /** Group key tried before all others, e.g. to batch a day's bulk withdrawals. */
+  batchKey?: string | null;
   forkcastUrl?: string | null;
   /** Hold instead of publishing, with this reason. */
   hold?: string | null;

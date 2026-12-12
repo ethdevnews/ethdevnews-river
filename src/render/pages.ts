@@ -17,7 +17,9 @@ function forkcastLink(i: ItemRow): string {
 
 function decisionLine(i: ItemRow): string {
   const x = JSON.parse(i.extra) as { stageShort?: string | null };
-  const stage = x.stageShort ? `<span class="stage stage-${e(x.stageShort)}">${e(x.stageShort)}</span>` : '';
+  // Skip the label when the decision's own text already says it ("PFI for Hegota: ...").
+  const said = x.stageShort && new RegExp(`\\b${x.stageShort}\\b`).test(i.title);
+  const stage = x.stageShort && !said ? `<span class="stage stage-${e(x.stageShort)}">${e(x.stageShort)}</span> ` : '';
   return `<li>${stage}${e(i.title)}${forkcastLink(i)}</li>`;
 }
 
@@ -37,7 +39,7 @@ export function storyHtml(v: StoryView, now: number, opts: { showSection?: boole
   html += `<h2>${itemLink(headline)}${forkcastLink(headline)}</h2>`;
   if (decisions.length) {
     html += `<div class="more-label">Decisions</div><ul class="sub">${decisions.slice(0, 12).map(decisionLine).join('')}`;
-    if (decisions.length > 12) html += `<li><a href="/story/${story.id}">${decisions.length - 12} more decisions</a></li>`;
+    if (decisions.length > 12) html += `<li><a href="/story/${story.id}">${decisions.length - 12} more decision${decisions.length - 12 === 1 ? '' : 's'}</a></li>`;
     html += '</ul>';
   }
   if (others.length) {

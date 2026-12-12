@@ -71,6 +71,7 @@ describe('group keys', () => {
     expect(groupKeys({ title: 'RIP-7212 precompile' })).toEqual(['rip:7212']);
     expect(groupKeys({ title: 'Hegota upgrade naming' })).toEqual(['upgrade:hegota']);
     expect(groupKeys({ title: 'A post about Prague the city' })).toEqual([]);
+    expect(groupKeys({ title: 'Update ERC-1234: Move to Withdrawn', eip: 1234, batchKey: 'batch:erc-withdrawn:2026-12-10' })).toEqual(['batch:erc-withdrawn:2026-12-10', 'eip:1234']);
   });
 });
 
@@ -82,6 +83,7 @@ describe('releases', () => {
     expect(releaseTitle('Foundry', 'v1.4.0', 'v1.4.0')).toBe('Foundry v1.4.0');
     expect(releaseTitle('viem', 'viem@2.58.0', 'viem@2.58.0')).toBe('viem v2.58.0');
     expect(releaseTitle('Teku', '26.11.0', '26.11.0')).toBe('Teku 26.11.0');
+    expect(releaseTitle('Nethermind', '2.3.0', 'v2.3.0')).toBe('Nethermind 2.3.0');
   });
   it('reads tags and versions', () => {
     expect(tagFromReleaseUrl('https://github.com/NomicFoundation/hardhat/releases/tag/hardhat%402.26.2')).toBe('hardhat@2.26.2');

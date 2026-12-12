@@ -44,6 +44,7 @@ export function upgradeFromText(text: string): string | null {
 export interface KeyInput {
   title: string;
   callKey?: string | null;
+  batchKey?: string | null;
   eip?: number | null;
   project?: string | null;
   version?: string | null;
@@ -54,6 +55,7 @@ export function groupKeys(input: KeyInput): string[] {
   const push = (k: string | null | undefined) => {
     if (k && !keys.includes(k)) keys.push(k);
   };
+  push(input.batchKey);
   push(input.callKey ?? callKeyFromTitle(input.title));
   if (input.eip) push(`eip:${input.eip}`);
   for (const e of eipNumbersFromText(input.title).slice(0, 1)) push(`${e.kind}:${e.n}`);

@@ -58,7 +58,7 @@ export async function ingest(db: Db, candidates: Candidate[], opts: IngestOption
       res.skipped++;
       continue;
     }
-    const keys = groupKeys({ title: c.title, callKey: c.callKey, eip: c.eip, project: c.project, version: c.version });
+    const keys = groupKeys({ title: c.title, batchKey: c.batchKey, callKey: c.callKey, eip: c.eip, project: c.project, version: c.version });
     const links = [...new Set((c.links ?? []).map(canonicalUrl).filter((l) => l !== canonical))];
     const row: Omit<ItemRow, 'id'> = {
       uid,

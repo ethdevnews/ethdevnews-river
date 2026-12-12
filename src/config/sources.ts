@@ -116,12 +116,15 @@ export const SOURCES: Source[] = [
   // --- Blogs (RSS/Atom) -------------------------------------------------------
   { id: 'ef-blog', type: 'rss', name: 'Ethereum Foundation blog', tag: 'EF blog', section: 'ecosystem', url: 'https://blog.ethereum.org/en/feed.xml', every: 60 },
   { id: 'vitalik-blog', type: 'rss', name: "Vitalik's blog", tag: 'vitalik.eth', section: 'research', url: 'https://vitalik.eth.limo/feed.xml', every: 120 },
-  { id: 'geth-blog', type: 'rss', name: 'Geth blog', tag: 'Geth blog', section: 'staking', project: 'geth', url: 'https://geth.ethereum.org/feed.xml', every: 120 },
+  // geth.ethereum.org has no blog feed any more. Geth releases come from GitHub below.
+  { id: 'geth-blog', type: 'rss', name: 'Geth blog', tag: 'Geth blog', section: 'staking', project: 'geth', url: 'https://geth.ethereum.org/feed.xml', every: 120, enabled: false },
   { id: 'solidity-blog', type: 'rss', name: 'Solidity blog', tag: 'Solidity blog', section: 'developers', project: 'solidity', url: 'https://soliditylang.org/feed.xml', every: 120 },
-  { id: 'oplabs-blog', type: 'rss', name: 'OP Labs blog', tag: 'OP Labs', section: 'l2', url: 'https://blog.oplabs.co/rss/', every: 120 },
-  { id: 'ethpandaops-blog', type: 'rss', name: 'ethPandaOps', tag: 'ethPandaOps', section: 'l1', url: 'https://ethpandaops.io/posts/index.xml', every: 120 },
+  // The OP Labs blog moved to optimism.io/blog, which has no feed. Bots can still submit its posts.
+  { id: 'oplabs-blog', type: 'rss', name: 'OP Labs blog', tag: 'OP Labs', section: 'l2', url: 'https://blog.oplabs.co/rss/', every: 120, enabled: false },
+  // ethpandaops.io/posts doesn't advertise a feed. Bots can still submit its posts.
+  { id: 'ethpandaops-blog', type: 'rss', name: 'ethPandaOps', tag: 'ethPandaOps', section: 'l1', url: 'https://ethpandaops.io/posts/index.xml', every: 120, enabled: false },
   { id: 'flashbots-writings', type: 'rss', name: 'Flashbots writings', tag: 'Flashbots', section: 'l1', url: 'https://writings.flashbots.net/rss.xml', every: 120 },
-  { id: 'sigp-blog', type: 'rss', name: 'Sigma Prime blog', tag: 'Sigma Prime', section: 'staking', project: 'lighthouse', url: 'https://blog.sigmaprime.io/feed.xml', every: 120 },
+  { id: 'sigp-blog', type: 'rss', name: 'Sigma Prime blog', tag: 'Sigma Prime', section: 'staking', project: 'lighthouse', url: 'https://sigmaprime.io/blog/feed.xml', every: 120 },
   { id: 'remix-blog', type: 'rss', name: 'Remix blog', tag: 'Remix', section: 'developers', url: 'https://medium.com/feed/remix-ide', every: 180 },
   { id: 'trailofbits-blog', type: 'rss', name: 'Trail of Bits blog', tag: 'Trail of Bits', section: 'security', url: 'https://blog.trailofbits.com/feed/', every: 180,
     titleFilter: /ethereum|evm|solidity|vyper|smart contract|blockchain|defi|zk|post-mortem|vulnerab/i },
