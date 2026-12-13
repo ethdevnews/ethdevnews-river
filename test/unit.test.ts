@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { SOURCES, sourceById } from '../src/config/sources';
 import { ethresearchRule, magiciansRule } from '../src/fetchers/discourse';
 import { cleanPrTitle, parseSheet } from '../src/fetchers/eipsheet';
 import { parseStatusCommit } from '../src/fetchers/eipstatus';
@@ -164,5 +165,18 @@ describe('page titles', () => {
   it('prefers og:title', () => {
     expect(extractTitle('<html><head><title>Site | x</title><meta property="og:title" content="Real &amp; title"></head>')).toBe('Real & title');
     expect(extractTitle('<title>\n Just a title \n</title>')).toBe('Just a title');
+  });
+});
+
+describe('source sections', () => {
+  const CLIENTS = ['geth', 'nethermind', 'besu', 'erigon', 'reth', 'ethrex', 'lighthouse', 'prysm', 'teku', 'nimbus', 'lodestar', 'grandine'];
+  const section = (id: string) => sourceById(id)?.section;
+  it('puts every client release in Staking', () => {
+    for (const s of SOURCES) if (s.project && CLIENTS.includes(s.project) && s.type === 'github_releases') expect(s.section, s.id).toBe('staking');
+  });
+  it('puts Vyper in Developers, the EF blog in Ecosystem and Vitalik\'s blog in General', () => {
+    expect(section('rel-vyper')).toBe('developers');
+    expect(section('ef-blog')).toBe('ecosystem');
+    expect(section('vitalik-blog')).toBe('general');
   });
 });

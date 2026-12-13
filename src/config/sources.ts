@@ -115,7 +115,8 @@ export const SOURCES: Source[] = [
 
   // --- Blogs (RSS/Atom) -------------------------------------------------------
   { id: 'ef-blog', type: 'rss', name: 'Ethereum Foundation blog', tag: 'EF blog', section: 'ecosystem', url: 'https://blog.ethereum.org/en/feed.xml', every: 60 },
-  { id: 'vitalik-blog', type: 'rss', name: "Vitalik's blog", tag: 'vitalik.eth', section: 'research', url: 'https://vitalik.eth.limo/feed.xml', every: 120 },
+  // Vitalik's blog covers far more than research, so it goes in General. His research comes from ethresear.ch.
+  { id: 'vitalik-blog', type: 'rss', name: "Vitalik's blog", tag: 'vitalik.eth', section: 'general', url: 'https://vitalik.eth.limo/feed.xml', every: 120 },
   // geth.ethereum.org has no blog feed any more. Geth releases come from GitHub below.
   { id: 'geth-blog', type: 'rss', name: 'Geth blog', tag: 'Geth blog', section: 'staking', project: 'geth', url: 'https://geth.ethereum.org/feed.xml', every: 120, enabled: false },
   { id: 'solidity-blog', type: 'rss', name: 'Solidity blog', tag: 'Solidity blog', section: 'developers', project: 'solidity', url: 'https://soliditylang.org/feed.xml', every: 120 },
