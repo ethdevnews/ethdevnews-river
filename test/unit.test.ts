@@ -134,6 +134,8 @@ describe('forum rules', () => {
   it('keeps Magicians EIP topics, call threads and upgrade naming only', () => {
     expect(magiciansRule('EIP-8483: Post-Quantum material registration', 'eips/eips-core')).toMatchObject({ include: true, section: 'l1' });
     expect(magiciansRule('Some new standard', 'ercs')).toMatchObject({ include: true, section: 'developers' });
+    expect(magiciansRule('Ownership module for ERC-721 tokens', 'eips/eips-networking')).toMatchObject({ include: true, section: 'developers' });
+    expect(magiciansRule('EIP-8483: Moving ERC-20 balances', 'eips/eips-core')).toMatchObject({ include: true, section: 'l1' });
     expect(magiciansRule('All Core Devs - Execution (ACDE) #250, December 3, 2026', 'protocol-calls')).toMatchObject({ include: true, section: 'acd' });
     expect(magiciansRule('Upgrade naming for the I* fork', 'magicians')).toMatchObject({ include: true });
     expect(magiciansRule('Meetup in Lisbon', 'events')).toMatchObject({ include: false });
