@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ethresearchRule, magiciansRule } from '../src/fetchers/discourse';
-import { cleanPrTitle, parseSheet } from '../src/fetchers/eipsheet';
+import { cleanPrTitle, parseSheet, sheetRowSeen, typeFromPr } from '../src/fetchers/eipsheet';
 import { parseStatusCommit } from '../src/fetchers/eipstatus';
 import { callTitle, stageShort } from '../src/fetchers/forkcast';
 import { releaseTitle, tagFromReleaseUrl, versionFromTag } from '../src/fetchers/releases';
@@ -115,8 +115,20 @@ describe('feeds', () => {
 describe('EIP sheet and status', () => {
   it('parses the numbering sheet', () => {
     const rows = parseSheet(fixture('sheet.csv'));
-    expect(rows.map((r) => `${r.type}-${r.number}`)).toEqual(['EIP-8480', 'ERC-8481', 'RIP-7900']);
+    expect(rows.map((r) => `${r.type}-${r.number}`)).toEqual(['EIP-8480', 'ERC-8481', 'RIP-7900', 'ERC-8568', 'ERC-8569']);
     expect(rows[1].notes).toBe('Agent, registry');
+  });
+  it('takes the type from the PR\'s repository', () => {
+    expect(typeFromPr('https://github.com/ethereum/ERCs/pull/2400')).toBe('ERC');
+    expect(typeFromPr('https://github.com/ethereum/EIPs/pull/10900')).toBe('EIP');
+    expect(typeFromPr('https://github.com/ethereum/RIPs/pull/77')).toBe('RIP');
+    expect(typeFromPr('https://example.com/pr/1')).toBeNull();
+  });
+  it('counts a row seen under its old type as seen', () => {
+    const seen = new Set(['EIP:8569', 'RIP:7900']);
+    expect(sheetRowSeen(seen, { type: 'ERC', number: 8569 })).toBe(true);
+    expect(sheetRowSeen(seen, { type: 'ERC', number: 8570 })).toBe(false);
+    expect(sheetRowSeen(seen, { type: 'EIP', number: 7900 })).toBe(false);
   });
   it('cleans PR titles', () => {
     expect(cleanPrTitle('Add EIP: Multi-chain deterministic deployment factory by someone · Pull Request #10092 · ethereum/EIPs')).toBe('Multi-chain deterministic deployment factory');

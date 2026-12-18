@@ -33,11 +33,30 @@ export function parseSheet(csv: string): SheetRow[] {
     const number = parseInt((r[cNum] ?? '').replace(/\D/g, ''), 10);
     const prUrl = (r[cPr] ?? '').trim();
     if (!Number.isFinite(number) || !/^https?:\/\//.test(prUrl)) continue;
-    const t = (r[cType] ?? '').trim().toUpperCase();
-    const type = t.startsWith('ERC') ? 'ERC' : t.startsWith('RIP') ? 'RIP' : 'EIP';
+    const type = typeFromPr(prUrl) ?? typeFromColumn(r[cType] ?? '');
     out.push({ number, prUrl, type, assignedBy: (r[cBy] ?? '').trim(), notes: (r[cNotes] ?? '').trim() });
   }
   return out;
+}
+
+/** The repository a PR is in says what it is, even when the sheet's type column is blank or wrong. */
+export function typeFromPr(prUrl: string): SheetRow['type'] | null {
+  const m = prUrl.match(/github\.com\/ethereum\/(EIPs|ERCs|RIPs)\/pull\//i);
+  return m ? (m[1].slice(0, 3).toUpperCase() as SheetRow['type']) : null;
+}
+
+function typeFromColumn(raw: string): SheetRow['type'] {
+  const t = raw.trim().toUpperCase();
+  return t.startsWith('ERC') ? 'ERC' : t.startsWith('RIP') ? 'RIP' : 'EIP';
+}
+
+/** EIPs and ERCs share one number space, so a row seen under the other of the two
+ *  (before its type was corrected) has been seen. */
+export function sheetRowSeen(seen: Set<string>, r: Pick<SheetRow, 'type' | 'number'>): boolean {
+  if (seen.has(`${r.type}:${r.number}`)) return true;
+  if (r.type === 'EIP') return seen.has(`ERC:${r.number}`);
+  if (r.type === 'ERC') return seen.has(`EIP:${r.number}`);
+  return false;
 }
 
 /** "Add EIP: Block-level access lists by nerolation · Pull Request #123 · ethereum/EIPs" -> "Block-level access lists" */
@@ -77,7 +96,7 @@ export async function fetchEipSheet(source: EipSheetSource, ctx: FetchContext): 
     return [];
   }
   const seen = new Set<string>(JSON.parse(seenRaw));
-  const fresh = rows.filter((r) => !seen.has(rowKey(r))).slice(0, MAX_NEW_PER_RUN);
+  const fresh = rows.filter((r) => !sheetRowSeen(seen, r)).slice(0, MAX_NEW_PER_RUN);
   const out: Candidate[] = [];
   for (const r of fresh) {
     const label = `${r.type}-${r.number}`;
