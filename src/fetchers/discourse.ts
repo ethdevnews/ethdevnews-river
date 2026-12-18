@@ -65,8 +65,10 @@ export function magiciansRule(title: string, categoryPath: string): TopicDecisio
   const parts = categoryPath.split('/');
   const cat = [...parts].reverse().map((p) => MAGICIANS_CATEGORIES[p]).find(Boolean);
   if (callKeyFromTitle(title)) return { include: true, section: 'acd', kind: 'discussion' };
-  if (cat) return { include: true, section: cat.section, kind: 'discussion' };
   const eips = eipNumbersFromText(title);
+  // An ERC topic posted in an EIPs category is still about an ERC, so it goes in Developers.
+  if (cat?.section === 'l1' && /\bERC/i.test(title) && !/\bEIP/i.test(title)) return { include: true, section: 'developers', kind: 'discussion' };
+  if (cat) return { include: true, section: cat.section, kind: 'discussion' };
   if (eips.length) return { include: true, section: eips[0].kind === 'rip' ? 'l2' : /\bERC/i.test(title) ? 'developers' : 'l1', kind: 'discussion' };
   if (NAMING.test(title) || upgradeFromText(title)) return { include: true, section: 'l1', kind: 'discussion' };
   return { include: false };
